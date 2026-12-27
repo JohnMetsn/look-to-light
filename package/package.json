@@ -1,0 +1,39 @@
+{
+  "name": "pebble-look-to-light",
+  "version": "1.0.0",
+  "description": "Turns a Pebble's backlight on when you look at the watch, not when you shake it. For Pebble Time 2 and Pebble Round 2.",
+  "author": "John Metsn",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JohnMetsn/look-to-light.git",
+    "directory": "package"
+  },
+  "homepage": "https://github.com/JohnMetsn/look-to-light#readme",
+  "bugs": {
+    "url": "https://github.com/JohnMetsn/look-to-light/issues"
+  },
+  "files": [
+    "dist.zip"
+  ],
+  "keywords": [
+    "pebble-package",
+    "pebble",
+    "backlight",
+    "accelerometer",
+    "raise-to-wake",
+    "wrist"
+  ],
+  "dependencies": {},
+  "pebble": {
+    "projectType": "package",
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "emery",
+      "gabbro"
+    ],
+    "resources": {
+      "media": []
+    }
+  }
+}
