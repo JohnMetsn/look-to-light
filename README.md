@@ -74,4 +74,8 @@ python3 check.py my-recording.txt
 
 Each line is `D <index> x,y,z,mark ...` in milli-g at 10 Hz. The mark is pose * 8 + state (1 rest, 2 look, 3 do not look), + 64 while vibrating, + 128 at the tap.
 
+## Support
+
+This is a free hobby project. If it helps your watchface, tell me in an issue, I'd love to see it. And if you feel like it, you can [buy me a coffee](https://ko-fi.com/U1O02AUNZB). Thanks!
+
 MIT. Made for [One Turn a Day](https://github.com/JohnMetsn/one-turn-a-day) by John Metsn.
