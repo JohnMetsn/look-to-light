@@ -1,0 +1,8 @@
+build/
+.lock-waf*
+node_modules/
+look-lab/data/
+__pycache__/
+.DS_Store
+REDDIT_POST.md
+REDDIT_PASTE.txt

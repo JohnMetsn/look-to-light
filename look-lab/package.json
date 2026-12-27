@@ -1,0 +1,15 @@
+{
+  "name": "look-lab",
+  "author": "John Metsn",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Look Lab",
+    "uuid": "3567d9c1-0af5-4699-8b10-19f931e5c6b5",
+    "sdkVersion": "3",
+    "targetPlatforms": ["emery", "gabbro"],
+    "watchapp": { "watchface": false },
+    "resources": { "media": [] }
+  }
+}

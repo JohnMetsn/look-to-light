@@ -1,0 +1,16 @@
+{
+  "name": "look-to-light-example",
+  "author": "John Metsn",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Look to Light",
+    "uuid": "f5a108f5-f4f9-4612-b423-adc57e3299b9",
+    "sdkVersion": "3",
+    "targetPlatforms": ["emery", "gabbro"],
+    "watchapp": { "watchface": true },
+    "capabilities": ["health"],
+    "resources": { "media": [] }
+  }
+}
