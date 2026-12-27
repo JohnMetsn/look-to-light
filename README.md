@@ -6,12 +6,17 @@ The system's own "Wake on motion" reacts to a sharp movement, so a calm look in 
 
 ## Use it
 
-1. Copy `look.h` and `look_watch.h` into `src/c/`.
+1. Install the [package](https://www.npmjs.com/package/pebble-look-to-light) in your project:
+
+```sh
+pebble package install pebble-look-to-light
+```
+
 2. Feed the detector and react to its events:
 
 ```c
 #include <pebble.h>
-#include "look_watch.h"
+#include <pebble-look-to-light/look_watch.h>
 
 static void accel_handler(AccelData *d, uint32_t n) {
   for (uint32_t i = 0; i < n; i++) {
@@ -30,7 +35,9 @@ static void accel_handler(AccelData *d, uint32_t n) {
 3. Add `"health"` to `capabilities` in `package.json` if you want it to stay dark while the wearer sleeps.
 4. Please give your users a switch. Light costs battery.
 
-`example/` is a complete minimal watchface.
+Include the header in one C file only, it keeps its state there. The package supports `emery` and `gabbro`, so your `targetPlatforms` may only contain these two.
+
+You can also do without the package: copy `look.h` and `look_watch.h` into `src/c/` and include `"look_watch.h"`. `example/` is a complete minimal watchface made that way.
 
 An app has one accelerometer data subscription. If yours already uses it, feed the same samples to `look_feed()` at 10 Hz.
 
