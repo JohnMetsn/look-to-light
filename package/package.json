@@ -1,6 +1,6 @@
 {
   "name": "pebble-look-to-light",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turns a Pebble's backlight on when you look at the watch, not when you shake it. For Pebble Time 2 and Pebble Round 2.",
   "author": "John Metsn",
   "license": "MIT",

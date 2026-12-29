@@ -28,6 +28,8 @@ static void accel_handler(AccelData *d, uint32_t n) {
 - Include the header in one C file only, it keeps its state there.
 - Add `"health"` to `capabilities` in `package.json` if you want it to stay dark while the wearer sleeps.
 - An app has one accelerometer data subscription. If yours already uses it, feed the same samples to `look_feed()` at 10 Hz.
+- 1.0.1 fixes a crash on firmware older than 4.41. If you use 1.0.0, please update.
+- Don't subscribe or unsubscribe the accelerometer inside its handler, older firmware ends the app then.
 - Please give your users a switch. Light costs battery.
 
 `look_light()` asks the system for its normal short light, so the wearer's backlight settings still decide. It does nothing in Quiet Time.

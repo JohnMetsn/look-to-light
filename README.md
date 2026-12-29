@@ -37,6 +37,8 @@ static void accel_handler(AccelData *d, uint32_t n) {
 
 Include the header in one C file only, it keeps its state there. The package supports `emery` and `gabbro`, so your `targetPlatforms` may only contain these two.
 
+**If you use 1.0.0, please update.** It can crash the app when the wrist goes up on firmware older than 4.41, and on the original Pebble, Pebble Steel and Pebble 2 if you copied the headers there.
+
 You can also do without the package: copy `look.h` and `look_watch.h` into `src/c/` and include `"look_watch.h"`. `example/` is a complete minimal watchface made that way.
 
 An app has one accelerometer data subscription. If yours already uses it, feed the same samples to `look_feed()` at 10 Hz.
@@ -54,6 +56,8 @@ The obvious rule is "the display turned to face up". It fails at a desk, where t
 - **ended:** away again for half a second
 
 The sensor runs at 10 Hz. At rest it delivers four samples at a time. Once the arm leaves its resting pose it delivers every sample, for 2 s at most.
+
+Firmware before 4.41 ends an app that changes the number of samples from inside its accelerometer handler, and that's what `look_pace()` does. Since 1.0.1 it checks the firmware version and stays with fixed batches of three there. For the same reason don't subscribe or unsubscribe the accelerometer inside the handler, use a short `app_timer_register()` instead.
 
 ## How it was measured
 
