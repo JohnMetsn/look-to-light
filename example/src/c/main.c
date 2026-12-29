@@ -7,7 +7,7 @@ static TextLayer *s_time;
 
 static void accel_handler(AccelData *d, uint32_t n) {
   for (uint32_t i = 0; i < n; i++) {
-    if (d[i].did_vibrate) continue;
+    if (look_shaken(&d[i])) continue;
     switch (look_feed(d[i].x, d[i].y, d[i].z)) {
       case LOOK_STARTED: look_light(); break;  // and start your animation here
       case LOOK_ENDED: break;                  // and stop it here: nobody is looking any more

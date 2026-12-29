@@ -20,7 +20,7 @@ pebble package install pebble-look-to-light
 
 static void accel_handler(AccelData *d, uint32_t n) {
   for (uint32_t i = 0; i < n; i++) {
-    if (d[i].did_vibrate) continue;
+    if (look_shaken(&d[i])) continue;       // vibration says nothing about the arm
     LookEvent e = look_feed(d[i].x, d[i].y, d[i].z);
     if (e == LOOK_STARTED) look_light();   // and start your animation
     if (e == LOOK_ENDED) { }               // the arm went down: stop it, save battery
@@ -38,6 +38,8 @@ static void accel_handler(AccelData *d, uint32_t n) {
 Include the header in one C file only, it keeps its state there. The package supports `emery` and `gabbro`, so your `targetPlatforms` may only contain these two.
 
 **If you use 1.0.0, please update.** It can crash the app when the wrist goes up on firmware older than 4.41. That includes the watches from before Time 2, if you copied the headers there and they still run the old Pebble firmware.
+
+**1.0.2** fixes looks that stop being noticed. On firmware before 4.44, leaving an app in the middle of a vibration can make the watch mark all later motion as vibrating until it restarts. If you copied the headers, change the first line of the loop to `look_shaken()` too.
 
 You can also do without the package: copy `look.h` and `look_watch.h` into `src/c/` and include `"look_watch.h"`. `example/` is a complete minimal watchface made that way.
 

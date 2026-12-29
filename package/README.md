@@ -12,7 +12,7 @@ pebble package install pebble-look-to-light
 
 static void accel_handler(AccelData *d, uint32_t n) {
   for (uint32_t i = 0; i < n; i++) {
-    if (d[i].did_vibrate) continue;
+    if (look_shaken(&d[i])) continue;       // vibration says nothing about the arm
     LookEvent e = look_feed(d[i].x, d[i].y, d[i].z);
     if (e == LOOK_STARTED) look_light();   // and start your animation
     if (e == LOOK_ENDED) { }               // the arm went down: stop it, save battery
