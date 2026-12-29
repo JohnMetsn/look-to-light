@@ -41,6 +41,8 @@ Include the header in one C file only, it keeps its state there. The package sup
 
 You can also do without the package: copy `look.h` and `look_watch.h` into `src/c/` and include `"look_watch.h"`. `example/` is a complete minimal watchface made that way.
 
+The copied headers also run on the older Pebbles. I could try that only on a real Pebble 2 Duo, the other older models just in the emulator.
+
 An app has one accelerometer data subscription. If yours already uses it, feed the same samples to `look_feed()` at 10 Hz.
 
 ## What it respects
