@@ -37,7 +37,7 @@ static void accel_handler(AccelData *d, uint32_t n) {
 
 Include the header in one C file only, it keeps its state there. The package supports `emery` and `gabbro`, so your `targetPlatforms` may only contain these two.
 
-**If you use 1.0.0, please update.** It can crash the app when the wrist goes up on firmware older than 4.41, and on the original Pebble, Pebble Steel and Pebble 2 if you copied the headers there.
+**If you use 1.0.0, please update.** It can crash the app when the wrist goes up on firmware older than 4.41. That includes the watches from before Time 2, if you copied the headers there and they still run the old Pebble firmware.
 
 You can also do without the package: copy `look.h` and `look_watch.h` into `src/c/` and include `"look_watch.h"`. `example/` is a complete minimal watchface made that way.
 
